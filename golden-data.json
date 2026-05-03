@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "0.1.0",
+  "description": "Golden data for Stage A prototype — three worked examples per spec §11. Drives all demo rendering in the prototype.",
+  "examples": {
+    "priya": {
+      "id": "priya",
+      "displayName": "Priya",
+      "tagline": "Aptitude vs. Interest Tension",
+      "demonstrates": "the system surfacing tensions in data, the parent brief naming an honest tradeoff, and confidence calibration when data legitimately supports multiple paths",
+      "profile": {
+        "name": "Priya",
+        "age": 15,
+        "location": "Hyderabad, Telangana",
+        "school": "Private CBSE school",
+        "stage": "Class 10, completing SSC in 4 months",
+        "academicRecord": "92% in Class 9 finals; consistently strong in maths and science"
+      },
+      "assessment": {
+        "cognitiveAptitude": {
+          "verbal": 88,
+          "numerical": 91,
+          "spatial": 78,
+          "abstractReasoning": 85,
+          "workingMemory": 82,
+          "summary": "Strong across all domains."
+        },
+        "thinkingPreferences": "High R1 (creative/conceptual). High R2 (people-oriented). Average L1 (analytical). Low L2 (organized/structured). Strong creative-with-people profile.",
+        "interestProfile": "Artistic-Social-Investigative dominant. Low Realistic. Low Conventional. Drawn to design, journalism, psychology, and social impact themes.",
+        "values": "Creativity ranked highest. Impact second. Security fifth of seven. Family approval third."
+      },
+      "family": {
+        "incomeBand": "Upper middle (12–20 LPA household)",
+        "occupations": "Father: software engineer at MNC. Mother: homemaker, formerly accountant.",
+        "expectation": "Strong preference for engineering. Both extended-family role models in IT.",
+        "financialFlexibility": "Can support engineering or medical degree. Skeptical of \"unconventional\" paths.",
+        "statedOpenness": "We'll consider what's best for her, but engineering is most reliable"
+      },
+      "overallConfidence": "Moderate",
+      "options": [
+        {
+          "rank": 1,
+          "name": "MEC Intermediate → Liberal Arts/Design Degree",
+          "confidence": "Moderate",
+          "reasoning": "Aptitude supports any path. Interest and values strongly favor creative-social work. MEC keeps multiple degree paths open including design (via portfolio), psychology, and economics."
+        },
+        {
+          "rank": 2,
+          "name": "MPC Intermediate → Engineering with Design adjacency (e.g., Industrial Design at IIT, B.Des programs)",
+          "confidence": "Moderate",
+          "reasoning": "Honors family preference while allowing creative path. Aptitude is strong enough for engineering. Risk: standard engineering may not sustain motivation."
+        },
+        {
+          "rank": 3,
+          "name": "Humanities Intermediate → Liberal Arts (Ashoka, Krea, FLAME) or Design (NIFT/NID)",
+          "confidence": "Moderate",
+          "reasoning": "Strongest fit on interest and values. Lowest fit with family expectations. Requires family conversation."
+        }
+      ],
+      "brief": {
+        "section1_whoYourChildIs": "Priya is a curious, creative, people-oriented thinker who learns well across academic subjects but engages most when she can connect ideas to people or to creative expression. Her aptitude scores are strong and broad — she could pursue almost any academic direction successfully on capability alone. What sets her apart is the pattern of where her energy goes: she gravitates toward problems with a human or creative dimension, and her values rank creativity and impact higher than security or status.",
+        "section2_decision": "Priya is finishing SSC in roughly four months. The decision in front of you is which Intermediate stream to choose, and behind that, what kind of degree path you're keeping open. This isn't a final career decision — it's an option-shaping decision. Different streams open different combinations of degrees two years from now.",
+        "section3_options_intro": "We've ranked three realistic options. The confidence level for all three is Moderate — not because the data is unclear, but because the data legitimately supports multiple paths for Priya. Where she goes depends on factors outside what assessment can measure.",
+        "section4_tensions": "Priya's profile shows a clear pattern that you should know about before deciding: she has the aptitude for engineering (her numerical and spatial scores would support it well), but her interest and values point strongly toward creative and people-oriented work. This matters for two reasons. First, students with this profile who go into standard engineering often perform adequately but disengage by their third year, and the disengagement shows up as reduced motivation rather than poor grades. Second, Priya's profile suggests she would thrive in design, communications, or social-impact work — paths that would feel unconventional in your family but are increasingly viable in India. This isn't a recommendation to abandon engineering. It's a recommendation to recognize that for Priya specifically, the choice between MPC and MEC isn't only about \"safer career\" — it's also about which path she will sustain energy and motivation through.",
+        "section5_conversationGuide": [
+          "Ask Priya: \"If you imagine yourself five years from now, what kind of work makes you feel most alive — solving technical problems, creating something visual, working closely with people, or something else?\"",
+          "Ask Priya: \"Of the careers in our extended family, which ones do you find genuinely interesting versus which ones you've heard about most?\"",
+          "Ask each other: \"If money were not a factor, what would we want for Priya? And how does that differ from what we're considering?\"",
+          "Discuss: \"What is the actual risk of taking MEC instead of MPC? What doors would close, and what would open?\""
+        ],
+        "section6_cannotTell": [
+          "Whether Priya's interest in creative work will deepen or fade — interests at 15 evolve",
+          "How Priya will perform on specific competitive entrance exams (JEE, NIFT, CLAT) — those depend on preparation, not aptitude alone",
+          "Whether the family's financial situation will change in ways that constrain choices later",
+          "What jobs will exist in 7 years when Priya enters the workforce"
+        ],
+        "section7_nextSteps": [
+          "Book a counselor session — at Moderate confidence, a session is recommended (not required) to surface what data can't measure",
+          "Have the family conversation using the prompts in Section 5, ideally before any irreversible commitment",
+          "Spend 2 weekends letting Priya try the work each path involves — a short design project, a coding tutorial, an economics problem set",
+          "Talk to one practitioner from each candidate path — a designer, an engineer, an economist — about what their day actually looks like"
+        ]
+      },
+      "qa": [
+        {
+          "q": "What if we can't afford the recommended path?",
+          "a": "Liberal arts and design programs in India range from ~2L/year (state university) to ~12L/year (Ashoka, NID). The recommendation isn't tied to a specific institution — it's tied to the type of work that fits Priya's profile. We can show you affordable variants of each path."
+        },
+        {
+          "q": "Priya is interested in psychology — is that on the list?",
+          "a": "Yes — psychology fits her profile well (Social-Investigative dominant, high empathy). It's reachable from MEC or Humanities, less directly from MPC. If she's seriously interested, MEC keeps psychology open while preserving commerce paths as a backup."
+        },
+        {
+          "q": "What are the actual odds of regret if we go with MPC and engineering?",
+          "a": "We can't predict Priya's specific outcome. What the data shows: students with high creative-social profiles in standard engineering report sustained motivation issues at higher rates. This isn't deterministic — many people make peace with the path. But you should know the pattern."
+        }
+      ],
+      "studentReport": {
+        "section1_whatINoticed": "You're someone who connects ideas, especially when they involve people. You can do the maths and science work — your scores there are strong — but what shows up across your profile is that your attention goes toward creative and social problems, not abstract or mechanical ones. That's not a weakness. It's just who you are.",
+        "section2_howYouLearn": "You probably learn best when you can see how an idea matters to someone, or when you can make something with what you're learning. Pure memorization or repetitive drill probably bores you faster than your friends. That's a clue about which subjects you'll sustain energy through.",
+        "section3_energizesVsDrains": "Energizes: working with people on something creative, conversations about ideas, projects with visible output. Drains: long stretches of repetitive technical work, situations where the goal feels purely mechanical.",
+        "section4_pathsToExplore": "Three paths fit your profile well: (1) MEC stream → degree in design, psychology, or economics; (2) MPC stream → engineering with design specialization; (3) Humanities → liberal arts or design school. None of these are decisions yet — they're directions worth exploring.",
+        "section5_talkingToParents": "Your parents are leaning toward engineering because that's what they know works. That's love, not pressure. The conversation worth having is: \"Engineering is one path. Are there others where you can see me being successful?\" Frame it as opening options, not closing engineering."
+      },
+      "counselorGuide": {
+        "preSessionBrief": "Priya, 15, Class 10, Hyderabad CBSE. Strong academics (92%), broad cognitive strength. Interest profile sharply Artistic-Social. Values creativity > security. Family strongly engineering-leaning (father IT, extended family in IT). Stated openness 'we'll consider' — likely revisable. Three Moderate-confidence options surfaced: MEC, MPC-with-design, Humanities.",
+        "tensionsAndWatchPoints": [
+          "Aptitude-interest gap is the central tension. Engineering is achievable for Priya; engagement may not be sustained.",
+          "Probe whether Priya has been told 'engineering is the safe choice' so often that she's discounted her own interest. Common pattern in IT families.",
+          "Father's identification with engineering may make this conversation emotional. Surface his hopes carefully — not as a problem.",
+          "Watch for parents framing creative paths as 'unstable.' Address with concrete data on outcomes from design and liberal-arts paths."
+        ],
+        "sessionStructure": "0–5 min: introductions, set expectations. 5–15 min: explore Priya's own framing of her interests (with parent observing, not directing). 15–30 min: family discussion of the three options using brief Section 5 prompts. 30–40 min: surface the prestige/identity layer of the engineering preference. 40–55 min: identify next 30-day exposure activities. 55–60 min: schedule follow-up, document outcomes.",
+        "documentationTemplate": "Family decision direction: ___. Identified concerns: ___. Exposure activities planned: ___. Follow-up needed (Y/N): ___. Escalation flags: ___.",
+        "escalationCriteria": "Flag for follow-up if: parents dismiss Priya's stated interests entirely; financial concerns surface that weren't in intake; family conflict that needs more than career-counseling support."
+      }
+    },
+    "arjun": {
+      "id": "arjun",
+      "displayName": "Arjun",
+      "tagline": "Polytechnic Recommended Over Engineering",
+      "demonstrates": "the anti-prestige-bias discipline, surfacing vocational paths as first-rank when data justifies, and equipping families for the prestige conversation",
+      "profile": {
+        "name": "Arjun",
+        "age": 16,
+        "location": "Vijayawada, Andhra Pradesh",
+        "school": "Government High School (State Board)",
+        "stage": "Class 10, just completed SSC",
+        "academicRecord": "62% in SSC. Consistently struggles with English and abstract subjects. Strong in workshop activities and practical experiments."
+      },
+      "assessment": {
+        "cognitiveAptitude": {
+          "verbal": 38,
+          "numerical": 58,
+          "spatial": 84,
+          "abstractReasoning": 52,
+          "workingMemory": 65,
+          "summary": "Spatial reasoning is a notable strength."
+        },
+        "thinkingPreferences": "High L1 (analytical) for hands-on work. Average R1. Low R2. Average L2. Profile suggests methodical, focused, hands-on thinker.",
+        "interestProfile": "Realistic dominant by a wide margin (clear hands-on/mechanical preference). Investigative second. Low Artistic. Low Social. Pattern strongly aligned with applied technical work.",
+        "values": "Security ranked highest. Mastery of skill second. Family contribution third. Status seventh of seven."
+      },
+      "family": {
+        "incomeBand": "Lower middle (4–6 LPA household)",
+        "occupations": "Father: small business (electrical goods shop). Mother: homemaker.",
+        "expectation": "Strong preference for \"engineering degree\" — perceived as social mobility marker. No engineers in extended family.",
+        "financialFlexibility": "Can support fees up to ~₹1.5 lakh/year. Private engineering degree (4 years × ~₹1.5L = 6L) is financially possible but stretches family. Polytechnic (3 years × ~₹15K = 45K) is comfortable.",
+        "statedOpenness": "Engineering is what we want — we'll find the money"
+      },
+      "overallConfidence": "High",
+      "options": [
+        {
+          "rank": 1,
+          "name": "Polytechnic Diploma — Mechanical or Electrical Engineering (3 years, SBTET AP)",
+          "confidence": "High",
+          "reasoning": "Strong spatial aptitude and Realistic interest profile align directly with applied engineering. Cost matches family capacity. Lateral entry to B.Tech 2nd year remains open. Direct employment outcomes strong."
+        },
+        {
+          "rank": 2,
+          "name": "Intermediate MPC → Private B.Tech (Tier 3 college)",
+          "confidence": "Low-Moderate",
+          "reasoning": "Family preference. Numerical aptitude is borderline for sustained 4-year B.Tech. Verbal aptitude (English-medium engineering) is a real concern. Financial stretch for outcome that may not exceed Polytechnic."
+        },
+        {
+          "rank": 3,
+          "name": "ITI Trade — Electrician or Fitter (2 years, NCVT)",
+          "confidence": "Moderate",
+          "reasoning": "Best match on hands-on profile. Quick employment. Very low cost. Lower social-mobility framing limits family acceptance."
+        }
+      ],
+      "brief": {
+        "section1_whoYourChildIs": "Arjun is a hands-on, methodical thinker. He learns best by doing things, not by reading about them. His spatial reasoning — the ability to visualize how parts fit together and how mechanical systems work — is in the top 16% of students his age. This is a real strength and it points to specific kinds of work. His verbal reasoning is below average for his age group, particularly in English. This isn't a comment on his intelligence; it reflects how he's been schooled and what he's been exposed to. But it has practical implications: paths that require sustained reading and writing in English will be harder for him than paths where he works with his hands and applies technical skills.",
+        "section2_decision": "Arjun has just finished SSC. The decision in front of you is what comes next — and we know your family has been considering Intermediate followed by an engineering degree. We'd like to share what the data is showing, including options you may not have considered seriously yet.",
+        "section3_options_intro": "We are recommending Polytechnic Diploma in Mechanical or Electrical Engineering as the strongest fit for Arjun. We know this may differ from what you've been considering. Here is why: Polytechnic plays directly to Arjun's strengths. The work is hands-on, the teaching is in a mix of English and Telugu, the assessments are practical as much as theoretical, and his spatial reasoning will make him stand out. Polytechnic does not close the door on engineering. Through lateral entry, Arjun can join B.Tech in the second year directly after completing Polytechnic, saving time and money compared to four years of engineering from scratch. Many polytechnic graduates do this when they want to. The financial picture is significantly better. Polytechnic costs roughly 45,000 across three years. A private engineering degree costs 6 lakh across four years. The difference is large enough to change your family's flexibility for other things. Employment is strong. Skilled diploma holders in mechanical and electrical engineering are in demand in PSUs, Indian Railways, private industry, and increasingly for self-employment as contractors and service providers.",
+        "section4_tensions": "The clearest tension here is between what the data shows is best for Arjun and the social meaning your family attaches to \"engineering degree.\" That tension is real and we want to name it directly, not work around it. \"Engineer\" can mean two different things: the title (a B.Tech graduate) and the work (someone who builds, maintains, or designs technical systems). Arjun's profile points to him being excellent at the work. The title is a separable question, and one with real financial and motivational consequences. Tier-3 private engineering colleges in AP have, for students with Arjun's academic profile, mixed outcomes: completion, but often with poor placement and English-language struggles that show up as low engagement. Polytechnic for the same student profile shows the opposite pattern: high engagement, strong placement, faster path to earning.",
+        "section5_conversationGuide": [
+          "For the family: \"What does 'engineer' mean to us — the title, or the work? If Arjun is doing engineering work as a diploma holder, does that meet what we want?\"",
+          "Discuss: \"What is the realistic outcome for Arjun in a Tier-3 engineering college given his current academic profile, vs. the realistic outcome from polytechnic?\"",
+          "Ask Arjun: \"What kind of work makes you feel most capable and confident — when do you feel most yourself?\"",
+          "Discuss: \"Does the prestige of saying 'my son is in engineering college' matter more than Arjun finding work he is good at and that earns him stable income?\"",
+          "Discuss: \"What is the lateral-entry path from polytechnic to B.Tech — does that change how we feel about polytechnic as a starting point?\""
+        ],
+        "section6_cannotTell": [
+          "Whether the engineering social-prestige expectation in your family will shift over time",
+          "Whether Arjun will, after polytechnic, want to pursue B.Tech via lateral entry — that's a future decision",
+          "How specific PSU recruitment cycles will look in 3 years when Arjun graduates polytechnic",
+          "Whether Arjun's English skills will improve significantly with maturity and exposure"
+        ],
+        "section7_nextSteps": [
+          "Book a counselor session — we strongly recommend it given the cultural sensitivity of recommending against engineering",
+          "Visit a polytechnic campus near Vijayawada — see the workshops, talk to current students",
+          "Talk to 2 polytechnic graduates from your community about their actual career trajectory",
+          "Discuss the financial picture concretely — what does the family do with the difference between 6L and 45K in tuition?"
+        ]
+      },
+      "qa": [
+        {
+          "q": "What if Arjun changes his mind and wants a real engineering degree later?",
+          "a": "Lateral entry is a documented path. After completing polytechnic in 3 years, Arjun can directly join B.Tech 2nd year via state lateral-entry exams (ECET in AP). He'd graduate with a B.Tech in 6 years total instead of 4 — but with practical experience the 4-year graduates don't have."
+        },
+        {
+          "q": "Will polytechnic limit his earning potential compared to engineering?",
+          "a": "Skilled polytechnic graduates with 3–5 years of experience often earn comparably to graduates from low-tier engineering colleges, with much less debt. The earning gap is real for top-tier engineering colleges (IIT, NIT) but Arjun's current profile makes those colleges unlikely. The realistic comparison is polytechnic vs. Tier-3 private engineering — and polytechnic often wins on take-home income after debt service."
+        },
+        {
+          "q": "What about social acceptance — will relatives see this as a step down?",
+          "a": "We can't change social perception, but we can give you language. The framing that lands well: 'Arjun is becoming a specialist in [mechanical/electrical] systems through SBTET, with the option to do B.Tech later via lateral entry. He's chosen the path that builds skill fastest.' This is true and reframes the choice as strategic rather than fallback."
+        }
+      ],
+      "studentReport": {
+        "section1_whatINoticed": "You're really good at understanding how things work — how parts fit together, how systems function, how to fix something that's broken. That kind of thinking is rarer than people realize, and it's worth a lot in the right setting. Your scores show this clearly: you're in the top 16% of students your age in spatial reasoning.",
+        "section2_howYouLearn": "You learn by doing, not by reading. School in English may have made you feel slower than you are — that's a language gap, not a thinking gap. In settings where you can use your hands and see what you're building, you'd probably be near the top of your class.",
+        "section3_energizesVsDrains": "Energizes: workshop activities, taking things apart and putting them back together, problems with a clear physical answer. Drains: long English texts, abstract topics with no concrete application, situations where you have to argue or persuade.",
+        "section4_pathsToExplore": "Three paths fit you well: (1) Polytechnic in Mechanical or Electrical — direct match for your strengths, fast path to skilled work. (2) Engineering via Intermediate MPC — possible but harder for you given the English and abstract-thinking demands. (3) ITI trade like electrician or fitter — quickest to earning, lowest financial stretch.",
+        "section5_talkingToParents": "Your parents want engineering because it represents social mobility — that's love. The conversation worth having: 'I'm hands-on. Polytechnic plays to that. I can do B.Tech later via lateral entry if I want. This is the strategic path, not the easy one.' Show them you've thought about it."
+      },
+      "counselorGuide": {
+        "preSessionBrief": "Arjun, 16, post-SSC, Vijayawada State Board. SSC 62%. Verbal aptitude 38th percentile (English-medium concern). Spatial 84th percentile — major strength. Realistic interest profile, low Social. Family income 4–6 LPA, polytechnic comfortable, engineering stretches. Family preference engineering, no engineers in extended family — this is identity-mobility framing. Three options: Polytechnic (High confidence #1), Engineering (Low-Mod #2), ITI (Mod #3).",
+        "tensionsAndWatchPoints": [
+          "The engineering preference is identity, not analysis. Address respectfully — don't dismiss it.",
+          "Probe whether father feels 'polytechnic' carries shame in his community. If yes, work on reframing language not the recommendation.",
+          "Verbal aptitude gap may indicate Arjun has been quietly struggling — check whether he's been told he's 'not smart' when he's actually below average in English specifically.",
+          "Watch for the family overruling Arjun's own preference. Surface what Arjun wants in a way that lets him speak.",
+          "Financial reality is on the recommendation's side — make the math visible, not abstract."
+        ],
+        "sessionStructure": "0–5 min: introductions, frame as 'we have data, you decide.' 5–15 min: walk through Arjun's profile with him present, especially the spatial-reasoning strength. 15–25 min: present the polytechnic recommendation with the financial picture concrete. 25–40 min: family conversation on the title-vs-work distinction, using Section 5 prompts. 40–50 min: address relatives/social concerns directly. 50–60 min: next steps — campus visit, talking to polytechnic graduates, written family decision.",
+        "documentationTemplate": "Family direction (Polytechnic / Engineering / ITI / Undecided): ___. Father's main concern: ___. Mother's main concern: ___. Arjun's stated preference: ___. Financial concerns: ___. Follow-up needed (Y/N): ___.",
+        "escalationCriteria": "Flag if: Arjun shows signs of school-related anxiety beyond academic struggle; family conflict over the recommendation becomes heated; family rejects all 3 options without articulating why."
+      }
+    },
+    "sneha": {
+      "id": "sneha",
+      "displayName": "Sneha",
+      "tagline": "Already Invested in Coaching, Considering Pivot",
+      "demonstrates": "handling the 'we already invested' scenario, surfacing realistic alternatives without guilt-inducing the family, the system's behavior at the post-Intermediate stage",
+      "profile": {
+        "name": "Sneha",
+        "age": 18,
+        "location": "Bangalore, Karnataka",
+        "school": "Private school, Karnataka State Board, completed PUC II (equivalent of Class 12 Intermediate)",
+        "stage": "Just finished PUC II (BiPC equivalent). NEET-coached for 2 years. Scored insufficient for MBBS this year. (Note: Sneha is a Stage B example included in this Stage-A prototype to illustrate the pivot scenario; production Stage A will not include post-12 examples.)",
+        "academicRecord": "PUC II: 78%. NEET: scored at 60th percentile (insufficient for government MBBS, marginal for private)."
+      },
+      "assessment": {
+        "cognitiveAptitude": {
+          "verbal": 75,
+          "numerical": 70,
+          "spatial": 60,
+          "abstractReasoning": 78,
+          "workingMemory": 80,
+          "summary": "Above average across the board, no standout strength."
+        },
+        "thinkingPreferences": "High R2 (people-oriented, empathic). High L2 (organized, methodical). Average L1. Low R1. Profile suggests careful, caring, structured thinker — well-suited to service-oriented careers.",
+        "interestProfile": "Social dominant. Investigative second. Strong interest in healthcare, education, psychology themes. Low Realistic. Low Artistic.",
+        "values": "Helping others ranked highest. Security second. Family approval third. Stated independently in open response: \"I want to help people, but I'm not sure MBBS is the only way.\""
+      },
+      "family": {
+        "incomeBand": "Upper middle (15–25 LPA household)",
+        "occupations": "Father: doctor (general practitioner). Mother: school principal.",
+        "expectation": "Strong preference for medical career. Father openly hopes Sneha will join his practice.",
+        "financialFlexibility": "₹4.5 lakh in NEET coaching across 2 years. Significant emotional investment.",
+        "statedOpenness": "Sneha is considering a year of NEET re-prep. Parents support this. Sneha herself is uncertain — \"I don't know if I want to do this for another year.\""
+      },
+      "overallConfidence": "High",
+      "options": [
+        {
+          "rank": 1,
+          "name": "BSc Nursing → Specialization (Critical Care, Pediatric, etc.) → MSc Nursing",
+          "confidence": "High",
+          "reasoning": "Profile alignment is excellent — Social interest, empathy strength, methodical thinking, healthcare values. Strong career outcomes in India and abroad. Direct path to clinical work in 4 years."
+        },
+        {
+          "rank": 2,
+          "name": "BPT (Physiotherapy) or BOT (Occupational Therapy) — 4.5 year degree",
+          "confidence": "High",
+          "reasoning": "Healthcare career with patient interaction. Cognitive profile supports. Strong employment outcomes. Lower NEET-cutoff requirement, often direct admission."
+        },
+        {
+          "rank": 3,
+          "name": "NEET re-prep (1 year) → Private MBBS or BAMS/BHMS",
+          "confidence": "Low-Moderate",
+          "reasoning": "Possible if Sneha genuinely wants medicine. But: data suggests her interest is in helping/healthcare broadly, not specifically MBBS. Re-prep is high-cost (financial + emotional + opportunity)."
+        }
+      ],
+      "brief": {
+        "section1_whoYourChildIs": "Sneha is empathic, methodical, and oriented to service. Her assessment shows above-average ability across all cognitive areas without a standout single strength. What's distinctive is the combination: people-orientation and organized thinking, paired with a clearly-stated values hierarchy that puts helping others first. This is a profile that thrives in healthcare-adjacent work — wherever there are patients or learners or vulnerable people who benefit from someone careful and steady.",
+        "section2_decision": "Your family has invested significantly in Sneha's NEET preparation, and that investment is real. The decision you face now is not whether that investment was worthwhile — it was, in shaping her readiness for healthcare-adjacent careers. The decision is what to do next given Sneha's actual profile and what she is telling you about her own preferences. Three paths are realistic. Each respects the work that's been done. None of them require declaring the past two years a mistake.",
+        "section3_options_intro": "Two paths — BSc Nursing and BPT — fit Sneha's profile with High confidence. The third option, NEET re-prep, is possible but lower confidence given what the data and Sneha herself are saying.",
+        "section4_tensions": "Sneha's profile shows two consistent things you should know. First, her interest and values point strongly to healthcare and helping work — this is genuine and not just a response to family expectation. Second, the same profile does not specifically point to MBBS. Her empathy, methodical thinking, and patient-orientation align as well or better with nursing, physiotherapy, and clinical psychology than with the surgical or diagnostic work that defines much of MBBS practice. Sneha herself has said \"I don't know if I want to do this for another year.\" When a student says this clearly, the data supporting alternatives, and the alternatives genuinely fit — it is worth taking seriously rather than overriding.",
+        "section5_conversationGuide": [
+          "Ask Sneha directly, with privacy: \"If money and family expectations weren't factors, what would you actually want to study?\"",
+          "For the family: \"What is it about MBBS specifically that we want, and is that available through other healthcare paths?\"",
+          "Discuss the realistic NEET re-prep odds for Sneha given her current scores, vs. the certainty of starting BSc Nursing or BPT this year.",
+          "Talk about your daughter's energy. Is she currently exhausted from coaching? Recommitting to another year requires the energy and motivation she has now, not what she had two years ago.",
+          "Discuss: what does Father's hope of 'Sneha joining the practice' look like if she's a nurse practitioner or physiotherapist instead of MBBS? Some practices integrate beautifully."
+        ],
+        "section6_cannotTell": [
+          "Whether one more year of NEET prep would push Sneha over the cutoff — that depends on factors outside assessment",
+          "Whether Sneha's stated uncertainty is fatigue (which may pass) or genuine reorientation (which may not)",
+          "How the family's financial picture would handle another year of coaching plus one year of lost earning vs. starting nursing now",
+          "Whether father's hope of joining-the-practice can be met by other healthcare credentials"
+        ],
+        "section7_nextSteps": [
+          "Book a counselor session — strongly recommended given the emotional stakes",
+          "Have a private conversation with Sneha — without parents in the room — about what she actually wants",
+          "Visit a BSc Nursing program and a BPT program. See the work, talk to current students",
+          "Talk to a nurse practitioner or senior nursing professional in your network — see what the career trajectory actually looks like"
+        ]
+      },
+      "qa": [
+        {
+          "q": "But we already spent ₹4.5 lakh on NEET coaching. Doesn't that argue for one more year?",
+          "a": "That money is spent — it's a sunk cost, and it has shaped Sneha's readiness for healthcare-adjacent careers. The forward-looking question is: does another ₹2.5L plus a year of Sneha's life produce a better outcome than starting BSc Nursing or BPT now? For Sneha specifically — given her stated uncertainty and where her profile actually points — probably not. But this is a family conversation, not a pure data answer."
+        },
+        {
+          "q": "Is nursing seen as 'less than' MBBS in India?",
+          "a": "Socially, sometimes — MBBS carries higher status. Functionally, increasingly less so. Specialized nurses (critical care, pediatric, oncology) are in serious demand globally. Nurse practitioners with MSc Nursing have growing scopes of practice. The status gap is real but narrowing, and the work-fit gap for Sneha is wider than the status gap."
+        },
+        {
+          "q": "What if Sneha pivots and regrets it later?",
+          "a": "Healthcare paths are interconnected. A nursing graduate can pursue MBBS later if motivation returns — many do. The reverse is harder. Starting nursing keeps medicine open as a future option while letting Sneha advance now. NEET re-prep keeps medicine open but defers everything else by a year — including the question of whether medicine is what she wants."
+        }
+      ],
+      "studentReport": {
+        "section1_whatINoticed": "You care about people, and you're careful and methodical in how you do things. Those two traits together — empathy plus structure — are exactly what healthcare needs. Your scores show you can handle the academic work. What stood out for me reading your profile is that you said 'I want to help people, but I'm not sure MBBS is the only way.' That sentence is data. It matters.",
+        "section2_howYouLearn": "You learn well in structured environments where the work has a clear human purpose. You're probably tired right now from coaching — that's not who you are, that's the situation. Your sustainable learning style is steady, methodical, with breaks and meaning.",
+        "section3_energizesVsDrains": "Energizes: helping people directly, working as part of a team toward a clear human goal, learning that connects to real situations. Drains: pure rote memorization, abstract problem sets disconnected from people, environments where you're just one of hundreds being ranked.",
+        "section4_pathsToExplore": "Two paths fit your profile clearly: (1) BSc Nursing → specialization → MSc — direct path to skilled clinical work. (2) BPT (physiotherapy) — patient-facing healthcare without the NEET cutoff. A third path is possible but harder: another year of NEET prep. The data suggests the first two are better matches for who you actually are.",
+        "section5_talkingToParents": "Your father wants you in medicine because that's love — he sees himself in you. The conversation worth having: 'I want to help people in healthcare. MBBS is one path. Nursing and physiotherapy are others. I'm asking us to look at all three honestly.' Frame it as widening the question, not narrowing it."
+      },
+      "counselorGuide": {
+        "preSessionBrief": "Sneha, 18, post-PUC, Bangalore. NEET 60th percentile (insufficient government MBBS). Cognitive profile above-average across, no standout. Social-Investigative interest, empathy strength, helping-others top value. Family: father GP doctor, mother school principal — strong medical preference, ₹4.5L invested in coaching. Sneha's own statement: 'I don't know if I want to do this for another year.' This is the central data point. Two High-confidence options (Nursing, BPT) and one Low-Mod (NEET re-prep).",
+        "tensionsAndWatchPoints": [
+          "Father's hope of Sneha joining his practice is the deeper layer beneath the MBBS preference. Surface it carefully.",
+          "Sneha's stated uncertainty must be honored as data, not dismissed as fatigue. Probe to distinguish fatigue from reorientation.",
+          "Sunk-cost framing of the ₹4.5L coaching investment is likely. Address the forward-looking question directly.",
+          "Watch for parents asking 'what if she regrets it later' as a way to override Sneha's stated preference. Reframe to 'what if she regrets the year of re-prep that didn't pan out.'",
+          "Status concern (MBBS vs. nursing) is real and shouldn't be dismissed. Address with concrete career-trajectory data."
+        ],
+        "sessionStructure": "0–5 min: introductions, set tone of 'no decision is wrong, we're aligning.' 5–20 min: with Sneha leading, surface her own current thinking about what she wants — parents listen first. 20–35 min: walk through the three options, especially the Nursing trajectory father may not know in detail. 35–50 min: address father's hope of joining-the-practice — explore alternative integrations (Sneha as nurse practitioner in his clinic, etc.). 50–60 min: agreed next steps — Sneha visits a Nursing program, family revisits in 2 weeks.",
+        "documentationTemplate": "Sneha's stated direction at end of session: ___. Father's response: ___. Mother's response: ___. Family agreement on next 2 weeks: ___. Follow-up needed (Y/N): ___. Mental health flags (exhaustion, depressed mood): ___.",
+        "escalationCriteria": "Flag if: Sneha shows signs of clinical depression beyond exhaustion (loss of interest in everything, not just NEET); family conflict crosses into pressure that distresses Sneha; financial stress about the coaching investment dominates the conversation."
+      }
+    }
+  }
+}

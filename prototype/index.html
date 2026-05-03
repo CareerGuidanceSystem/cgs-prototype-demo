@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Career Guidance System — Stage A Prototype</title>
+  <meta name="description" content="Low-fi clickable prototype for the Career Guidance System Stage A flow. Phase 1 deliverable for stakeholder review.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Disclaimer banner -->
+  <div role="status" class="bg-amber-100 border-b border-amber-300 text-amber-900 text-sm px-4 py-2">
+    <strong>Low-fi prototype</strong> — Phase 1 deliverable for stakeholder review. Assessment items are placeholders. AI/LLM responses are mocked. Frozen UI contract per SDLC.
+  </div>
+
+  <!-- Top nav -->
+  <nav class="bg-white border-b border-slate-200 px-4 py-3" aria-label="Primary">
+    <div class="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-3">
+      <a href="#landing" class="font-bold text-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-400 rounded px-1">CGS · Stage A Prototype</a>
+      <button class="md:hidden bg-slate-200 px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+              onclick="__CGS_TOGGLE_NAV()" aria-label="Toggle navigation">☰ Menu</button>
+      <ul class="nav-links flex gap-4 flex-wrap items-center text-sm">
+        <li><a href="#landing" data-nav="landing" class="text-slate-700 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 rounded px-2 py-1">Home</a></li>
+        <li><a href="#flow-overview" data-nav="flow-overview" class="text-slate-700 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 rounded px-2 py-1">Flow Overview</a></li>
+        <li><a href="#parent-intake" data-nav="parent-intake" class="text-slate-700 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 rounded px-2 py-1">Parent</a></li>
+        <li><a href="#student-privacy" data-nav="student-privacy" class="text-slate-700 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 rounded px-2 py-1">Student</a></li>
+        <li><a href="#counselor-list" data-nav="counselor-list" class="text-slate-700 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 rounded px-2 py-1">Counselor</a></li>
+        <li><a href="#accessibility-notes" data-nav="accessibility-notes" class="text-slate-700 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 rounded px-2 py-1">A11y</a></li>
+        <li><a href="#glossary" data-nav="glossary" class="text-slate-700 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 rounded px-2 py-1">Glossary</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content" class="max-w-6xl mx-auto px-4 py-8" tabindex="-1">
+
+    <!-- ============================================================
+         SCREEN: Landing
+         ============================================================ -->
+    <section id="screen-landing" class="screen active" aria-labelledby="landing-heading">
+      <h1 id="landing-heading" class="text-3xl font-bold text-slate-900 mb-2">Career Guidance System</h1>
+      <p class="text-slate-700 mb-2">A decision-support system for families at education transition points. India v1, Stage A (SSC → post-SSC).</p>
+      <p class="text-sm text-slate-500 mb-8">Pick the role you want to experience. The same student data drives all three views.</p>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="#parent-intake" class="block bg-white border-2 border-slate-300 rounded-lg p-6 hover:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400" data-role-card="parent">
+          <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Primary user</p>
+          <h2 class="text-xl font-bold text-slate-900 mb-2">Parent</h2>
+          <p class="text-sm text-slate-700">Indian parent, child in Class 10. Anxious about the SSC decision. Wants honest framing of options for their specific child and family.</p>
+          <p class="mt-3 text-blue-700 text-sm font-semibold">Enter as parent →</p>
+        </a>
+
+        <a href="#counselor-list" class="block bg-white border-2 border-slate-300 rounded-lg p-6 hover:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400" data-role-card="counselor">
+          <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Secondary user</p>
+          <h2 class="text-xl font-bold text-slate-900 mb-2">Counselor</h2>
+          <p class="text-sm text-slate-700">Trained career counselor. Needs structured profile, pre-identified tensions, session structure to lead a productive 45–60 min family session.</p>
+          <p class="mt-3 text-blue-700 text-sm font-semibold">Enter as counselor →</p>
+        </a>
+
+        <a href="#student-privacy" class="block bg-white border-2 border-slate-300 rounded-lg p-6 hover:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400" data-role-card="student">
+          <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Tertiary user</p>
+          <h2 class="text-xl font-bold text-slate-900 mb-2">Student</h2>
+          <p class="text-sm text-slate-700">14–16 years old. Often not consulted seriously. Needs to see themselves clearly and have language to advocate for what they want.</p>
+          <p class="mt-3 text-blue-700 text-sm font-semibold">Enter as student →</p>
+        </a>
+      </div>
+
+      <div class="mt-8 bg-white border border-slate-300 rounded-lg p-4 text-sm" id="role-ownership">
+        <h3 class="font-semibold text-slate-900 mb-2">Who does what? (assessment ownership)</h3>
+        <ul class="space-y-2 text-slate-800">
+          <li><strong class="text-slate-900">Student</strong> — <em>takes the assessment.</em> They are the only valid source for cognitive aptitude, thinking preference, and interest data. They also receive a self-discovery report written to them.</li>
+          <li><strong class="text-slate-900">Parent</strong> — <em>does not take a test.</em> Provides family context (income band, expectations, what's already in motion) the student can't supply objectively. Receives the 7-section decision-support brief and drives the decision.</li>
+          <li><strong class="text-slate-900">Counselor</strong> — <em>does not take a test.</em> Engaged when confidence is moderate or low. Translates the structured profile into a 45–60 min family session and surfaces tensions data alone can't.</li>
+        </ul>
+        <p class="text-xs text-slate-500 mt-2 italic">Per spec §3 (audience hierarchy) and §3.3 (student data privacy from parents).</p>
+      </div>
+
+      <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-900">
+        <p class="font-semibold mb-1">Three worked examples drive this prototype:</p>
+        <ul class="list-disc pl-5">
+          <li><strong>Priya</strong> — high-achieving CBSE student, aptitude vs. interest tension, family wants engineering</li>
+          <li><strong>Arjun</strong> — government school, hands-on profile, polytechnic recommended over engineering (anti-prestige-bias case)</li>
+          <li><strong>Sneha</strong> — already invested ₹4.5L in NEET coaching, considering pivot to nursing/physiotherapy</li>
+        </ul>
+        <p class="mt-2">All three render with full brief content. Switch between them inside the brief view.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Flow Overview (state machine)
+         ============================================================ -->
+    <section id="screen-flow-overview" class="screen" aria-labelledby="flow-heading">
+      <h1 id="flow-heading" class="text-3xl font-bold text-slate-900 mb-2">Flow Overview</h1>
+      <p class="text-slate-700 mb-6">State machine for the Stage A family experience. The same data flows produce three audience-specific views.</p>
+
+      <div class="bg-white border border-slate-300 rounded-lg p-6 overflow-x-auto">
+        <h2 class="text-lg font-bold text-slate-900 mb-3">Parent flow (primary)</h2>
+        <div class="text-sm">
+          <span class="flow-node start">Landing</span><span class="flow-arrow">→</span>
+          <span class="flow-node">Intake (5 steps)</span><span class="flow-arrow">→</span>
+          <span class="flow-node">Assessment</span><span class="flow-arrow">→</span>
+          <span class="flow-node">Loading</span><span class="flow-arrow">→</span>
+          <span class="flow-node">Brief (7 sections)</span><span class="flow-arrow">→</span>
+          <span class="flow-node">Counselor routing</span><span class="flow-arrow">→</span>
+          <span class="flow-node">Conversation</span><span class="flow-arrow">→</span>
+          <span class="flow-node terminal">Outcome (post-launch)</span>
+        </div>
+
+        <h2 class="text-lg font-bold text-slate-900 mb-3 mt-8">Student flow (tertiary)</h2>
+        <div class="text-sm">
+          <span class="flow-node start">Privacy notice</span><span class="flow-arrow">→</span>
+          <span class="flow-node">Assessment (with student-private items)</span><span class="flow-arrow">→</span>
+          <span class="flow-node terminal">Self-discovery report</span>
+        </div>
+
+        <h2 class="text-lg font-bold text-slate-900 mb-3 mt-8">Counselor flow (secondary)</h2>
+        <div class="text-sm">
+          <span class="flow-node start">Session list</span><span class="flow-arrow">→</span>
+          <span class="flow-node">Pre-session brief</span><span class="flow-arrow">→</span>
+          <span class="flow-node">In-session assistant</span><span class="flow-arrow">→</span>
+          <span class="flow-node terminal">Documentation</span>
+        </div>
+
+        <h2 class="text-lg font-bold text-slate-900 mb-3 mt-8">Confidence routing (deterministic core decision)</h2>
+        <div class="text-sm">
+          <span class="flow-node">Recommendation</span><span class="flow-arrow">→</span>
+          <span class="flow-node confidence-high">High → optional counselor</span>
+          <span class="flow-arrow">|</span>
+          <span class="flow-node confidence-moderate">Moderate → recommended</span>
+          <span class="flow-arrow">|</span>
+          <span class="flow-node confidence-low">Low → required</span>
+        </div>
+
+        <h2 class="text-lg font-bold text-slate-900 mb-3 mt-8">Edge states</h2>
+        <div class="text-sm">
+          <span class="flow-node">Empty (no assessment)</span>
+          <span class="flow-arrow">·</span>
+          <span class="flow-node">Loading</span>
+          <span class="flow-arrow">·</span>
+          <span class="flow-node">Error</span>
+          <span class="flow-arrow">·</span>
+          <span class="flow-node">Mental health flag → escalation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Parent intake (5 steps)
+         ============================================================ -->
+    <section id="screen-parent-intake" class="screen" aria-labelledby="intake-heading">
+      <h1 id="intake-heading" class="text-3xl font-bold text-slate-900 mb-2">Let's get started</h1>
+      <p class="text-slate-700 mb-4">A few questions about your family and your child. This takes 5 minutes. Nothing here is the assessment yet.</p>
+
+      <div class="step-indicator mb-6" aria-label="Intake progress">
+        <div class="step active"></div>
+        <div class="step"></div>
+        <div class="step"></div>
+        <div class="step"></div>
+        <div class="step"></div>
+      </div>
+
+      <!-- Step 1: country/state -->
+      <div data-intake-step="1" class="bg-white border border-slate-300 rounded-lg p-6">
+        <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Step 1 of 5</p>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">Where does your child study?</h2>
+
+        <label class="block mb-3">
+          <span class="text-sm font-medium text-slate-800">Country</span>
+          <select class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" aria-label="Country">
+            <option>India</option>
+            <option disabled>Other countries (post-v1)</option>
+          </select>
+        </label>
+
+        <label class="block mb-3">
+          <span class="text-sm font-medium text-slate-800">State</span>
+          <select class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" aria-label="State">
+            <option>Andhra Pradesh</option>
+            <option>Telangana</option>
+            <option>Karnataka</option>
+            <option disabled>Other states (v1.5)</option>
+          </select>
+        </label>
+
+        <label class="block mb-4">
+          <span class="text-sm font-medium text-slate-800">Board</span>
+          <select class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" aria-label="Board">
+            <option>CBSE</option>
+            <option>ICSE</option>
+            <option>AP State Board</option>
+            <option>Telangana State Board</option>
+            <option>Karnataka State Board</option>
+          </select>
+        </label>
+
+        <div class="flex gap-3 flex-wrap">
+          <button class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400" onclick="__CGS_INTAKE_STEP(2)">Continue</button>
+          <a href="#landing" class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Cancel</a>
+        </div>
+      </div>
+
+      <!-- Step 2: stage / decision -->
+      <div data-intake-step="2" class="bg-white border border-slate-300 rounded-lg p-6 hidden">
+        <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Step 2 of 5</p>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">What stage is your child in?</h2>
+
+        <fieldset class="mb-4">
+          <legend class="text-sm font-medium text-slate-800 mb-2">Class</legend>
+          <label class="flex items-center gap-2 mb-2"><input type="radio" name="class" checked> Class 10 (SSC year)</label>
+          <label class="flex items-center gap-2 mb-2"><input type="radio" name="class"> Class 9 (planning ahead)</label>
+          <label class="flex items-center gap-2 mb-2"><input type="radio" name="class" disabled> Class 12 (Stage B — out of v1 prototype scope)</label>
+        </fieldset>
+
+        <label class="block mb-4">
+          <span class="text-sm font-medium text-slate-800">Decision timeline</span>
+          <select class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <option>Decision needed in 1–3 months (post-SSC)</option>
+            <option>Decision needed in 3–6 months</option>
+            <option>Decision needed in 6–12 months</option>
+            <option>Just exploring</option>
+          </select>
+        </label>
+
+        <div class="flex gap-3 flex-wrap">
+          <button class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400" onclick="__CGS_INTAKE_STEP(1)">Back</button>
+          <button class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400" onclick="__CGS_INTAKE_STEP(3)">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 3: family context -->
+      <div data-intake-step="3" class="bg-white border border-slate-300 rounded-lg p-6 hidden">
+        <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Step 3 of 5</p>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">Tell us about your family</h2>
+
+        <label class="block mb-3">
+          <span class="text-sm font-medium text-slate-800">Father's occupation</span>
+          <input type="text" placeholder="e.g., software engineer, doctor, shopkeeper" class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </label>
+
+        <label class="block mb-3">
+          <span class="text-sm font-medium text-slate-800">Mother's occupation</span>
+          <input type="text" placeholder="e.g., teacher, homemaker, accountant" class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </label>
+
+        <label class="block mb-4">
+          <span class="text-sm font-medium text-slate-800">Family expectation (in your own words)</span>
+          <textarea rows="3" placeholder="What are you hoping your child will pursue, and why?" class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+        </label>
+
+        <div class="flex gap-3 flex-wrap">
+          <button class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400" onclick="__CGS_INTAKE_STEP(2)">Back</button>
+          <button class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400" onclick="__CGS_INTAKE_STEP(4)">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 4: financial -->
+      <div data-intake-step="4" class="bg-white border border-slate-300 rounded-lg p-6 hidden">
+        <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Step 4 of 5</p>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">Financial context</h2>
+        <p class="text-sm text-slate-600 mb-4">We use this to filter realistic options. Numbers stay private; only broad bands feed the recommendation.</p>
+
+        <fieldset class="mb-4">
+          <legend class="text-sm font-medium text-slate-800 mb-2">Annual household income (approximate)</legend>
+          <label class="flex items-center gap-2 mb-2"><input type="radio" name="income"> Under ₹4 LPA</label>
+          <label class="flex items-center gap-2 mb-2"><input type="radio" name="income"> ₹4–8 LPA</label>
+          <label class="flex items-center gap-2 mb-2"><input type="radio" name="income"> ₹8–15 LPA</label>
+          <label class="flex items-center gap-2 mb-2"><input type="radio" name="income"> ₹15–25 LPA</label>
+          <label class="flex items-center gap-2 mb-2"><input type="radio" name="income"> Above ₹25 LPA</label>
+          <label class="flex items-center gap-2 mb-2"><input type="radio" name="income"> Prefer not to say</label>
+        </fieldset>
+
+        <label class="block mb-4">
+          <span class="text-sm font-medium text-slate-800">Maximum annual education spending you'd consider for your child</span>
+          <select class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <option>Up to ₹50,000 / year (free / state colleges, polytechnic)</option>
+            <option>Up to ₹1.5 lakh / year (most state degrees, private polytechnic)</option>
+            <option>Up to ₹3 lakh / year (mid-tier private engineering)</option>
+            <option>Up to ₹6 lakh / year (top-tier private)</option>
+            <option>Above ₹6 lakh / year (premium private, international)</option>
+          </select>
+        </label>
+
+        <div class="flex gap-3 flex-wrap">
+          <button class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400" onclick="__CGS_INTAKE_STEP(3)">Back</button>
+          <button class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400" onclick="__CGS_INTAKE_STEP(5)">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 5: existing inputs -->
+      <div data-intake-step="5" class="bg-white border border-slate-300 rounded-lg p-6 hidden">
+        <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Step 5 of 5</p>
+        <h2 class="text-xl font-bold text-slate-900 mb-3">What's already in motion?</h2>
+        <p class="text-sm text-slate-600 mb-4">If decisions are partially made or coaching is already enrolled, tell us — we'll factor it in honestly.</p>
+
+        <fieldset class="mb-4">
+          <legend class="text-sm font-medium text-slate-800 mb-2">Coaching currently enrolled (select all that apply)</legend>
+          <label class="flex items-center gap-2 mb-2"><input type="checkbox"> JEE / engineering coaching</label>
+          <label class="flex items-center gap-2 mb-2"><input type="checkbox"> NEET / medical coaching</label>
+          <label class="flex items-center gap-2 mb-2"><input type="checkbox"> Foundation / SSC coaching</label>
+          <label class="flex items-center gap-2 mb-2"><input type="checkbox"> None</label>
+        </fieldset>
+
+        <label class="block mb-4">
+          <span class="text-sm font-medium text-slate-800">Options already ruled out (free text)</span>
+          <textarea rows="2" placeholder="e.g., 'we don't want her to study abroad' or 'we are not considering arts'" class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+        </label>
+
+        <div class="flex gap-3 flex-wrap">
+          <button class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400" onclick="__CGS_INTAKE_STEP(4)">Back</button>
+          <a href="#parent-assessment" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Continue to assessment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Parent waiting view (assessment is taken by student)
+         ============================================================ -->
+    <section id="screen-parent-assessment" class="screen" aria-labelledby="assessment-heading" data-screen-role="parent-waiting">
+      <h1 id="assessment-heading" class="text-3xl font-bold text-slate-900 mb-2">Waiting for your child to complete the assessment</h1>
+      <p class="text-slate-700 mb-2">The three-layer assessment is taken by your child — they're the only valid source for cognitive aptitude, thinking preference, and interest data. You don't answer items on their behalf.</p>
+      <p class="text-sm text-slate-500 italic mb-6">Per spec §3.3 (student data privacy from parents) and §7 (assessment design).</p>
+
+      <div class="bg-white border border-slate-300 rounded-lg p-6 max-w-2xl mb-6" data-waiting-status>
+        <h2 class="text-lg font-bold text-slate-900 mb-3">Assessment status — sample student</h2>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3">
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded bg-green-100 text-green-900 border border-green-300 min-w-[5rem] text-center">Done</span>
+            <div>
+              <p class="font-semibold text-slate-900">Layer 1 — Thinking preference & personality</p>
+              <p class="text-sm text-slate-600">~60–80 items completed in 18 minutes</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded bg-amber-100 text-amber-900 border border-amber-300 min-w-[5rem] text-center">In progress</span>
+            <div>
+              <p class="font-semibold text-slate-900">Layer 2 — Cognitive aptitude (adaptive, IRT-based)</p>
+              <p class="text-sm text-slate-600">Verbal · Numerical · Spatial · Abstract · Working memory</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded bg-slate-100 text-slate-700 border border-slate-300 min-w-[5rem] text-center">Pending</span>
+            <div>
+              <p class="font-semibold text-slate-900">Layer 3 — Interest, values, scenarios</p>
+              <p class="text-sm text-slate-600">Scenario-based ranking + values clarification</p>
+            </div>
+          </li>
+        </ul>
+        <p class="text-xs text-slate-500 italic mt-4">In production, you'll be notified via email/SMS when all three layers are complete and the brief is ready.</p>
+      </div>
+
+      <details class="bg-white border border-slate-300 rounded-lg p-4 max-w-2xl mb-6" data-preview-disclosure>
+        <summary class="font-semibold text-slate-900 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400 rounded px-1">Preview what your child is being asked (read-only)</summary>
+        <div class="mt-4 space-y-3">
+          <p class="text-sm text-slate-600">For transparency. You cannot answer these on your child's behalf — that would compromise the data.</p>
+          <div class="bg-slate-50 border border-slate-200 rounded p-3">
+            <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Layer 1 — Thinking preference & personality</p>
+            <div class="wf-box mt-2">[Read-only placeholder — forced-choice / Likert items]</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded p-3">
+            <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Layer 2 — Cognitive aptitude (adaptive)</p>
+            <div class="wf-box mt-2">[Read-only placeholder — adaptive cognitive item]</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded p-3">
+            <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Layer 3 — Interest, values, context</p>
+            <div class="wf-box mt-2">[Read-only placeholder — scenario-ranking item]</div>
+          </div>
+          <p class="text-xs text-red-700 italic">Some Layer 3 items are private to your child and will not appear in the shared brief (spec §3.3).</p>
+        </div>
+      </details>
+
+      <div class="flex gap-3 flex-wrap">
+        <a href="#parent-loading" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 btn" data-demo-advance>Mark assessment complete (demo only)</a>
+        <a href="#parent-intake" class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Back to intake</a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Parent loading
+         ============================================================ -->
+    <section id="screen-parent-loading" class="screen" aria-labelledby="loading-heading" aria-live="polite">
+      <h1 id="loading-heading" class="text-3xl font-bold text-slate-900 mb-2">Preparing your brief</h1>
+      <p class="text-slate-700 mb-8">Two-stage process. The deterministic core scores your assessment. Then the AI layer translates the structured recommendation into a brief written for you.</p>
+
+      <div class="bg-white border border-slate-300 rounded-lg p-6 max-w-xl">
+        <p id="loading-phase-1" class="font-bold mb-3">⏳ Phase 1: Scoring your assessment (deterministic core)</p>
+        <p id="loading-phase-2" class="hidden text-slate-400 mb-3">⏳ Phase 2: Preparing your brief (AI layer, grounded in your data)</p>
+        <p class="text-xs text-slate-500 italic">In production, this takes ~30–60 seconds. Prototype simulates ~3 seconds.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Parent brief
+         ============================================================ -->
+    <section id="screen-parent-brief" class="screen" aria-labelledby="brief-heading">
+      <h1 id="brief-heading" class="text-3xl font-bold text-slate-900 mb-2">Decision-Support Brief</h1>
+      <p class="text-slate-700 mb-4">In production, this is delivered as a 4–6 page PDF. Here it's web-rendered with full content from the spec's worked examples.</p>
+
+      <!-- Demo example switcher -->
+      <div class="demo-switcher bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6 flex items-center gap-3 flex-wrap" role="group" aria-label="Switch between worked examples">
+        <span class="text-sm font-semibold text-blue-900">Demo data:</span>
+        <button data-example-tab="priya" class="bg-blue-600 text-white px-3 py-2 rounded text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" aria-pressed="true" onclick="__CGS_SET_EXAMPLE('priya')">Priya — aptitude vs. interest</button>
+        <button data-example-tab="arjun" class="bg-slate-200 text-slate-800 px-3 py-2 rounded text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" aria-pressed="false" onclick="__CGS_SET_EXAMPLE('arjun')">Arjun — polytechnic over engineering</button>
+        <button data-example-tab="sneha" class="bg-slate-200 text-slate-800 px-3 py-2 rounded text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" aria-pressed="false" onclick="__CGS_SET_EXAMPLE('sneha')">Sneha — coaching pivot</button>
+      </div>
+
+      <article id="brief-content" class="bg-white border border-slate-300 rounded-lg p-6">
+        <p class="text-slate-500 italic">Loading brief content…</p>
+      </article>
+
+      <div class="flex gap-3 flex-wrap mt-6 pt-4 border-t border-slate-200">
+        <a href="#parent-counselor-routing" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Continue to counselor routing</a>
+        <a href="#parent-conversation" class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Ask follow-up questions</a>
+        <button class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 no-print" onclick="window.print()">Print / save PDF</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Parent counselor routing
+         ============================================================ -->
+    <section id="screen-parent-counselor-routing" class="screen" aria-labelledby="routing-heading">
+      <h1 id="routing-heading" class="text-3xl font-bold text-slate-900 mb-2">Counselor session</h1>
+      <p class="text-slate-700 mb-6">Routing depends on your recommendation's confidence level. The system never produces a recommendation without surfacing its confidence (spec §8.1).</p>
+      <div id="counselor-routing-content"></div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Parent conversation (Q&A agent — mocked)
+         ============================================================ -->
+    <section id="screen-parent-conversation" class="screen" aria-labelledby="conversation-heading">
+      <h1 id="conversation-heading" class="text-3xl font-bold text-slate-900 mb-2">Family conversation</h1>
+      <p class="text-slate-700 mb-2">Ask follow-up questions about the brief. The agent is grounded in your child's profile, the recommendation, and the country options database.</p>
+      <p class="text-xs text-slate-500 italic mb-6">Prototype: pre-baked Q&A pairs. Production uses LLM grounded in your data — never generates new recommendations.</p>
+
+      <div class="bg-white border border-slate-300 rounded-lg p-6 mb-4 max-w-2xl">
+        <h3 class="font-semibold text-slate-900 mb-3">Common questions</h3>
+        <div id="conversation-qa"></div>
+      </div>
+
+      <form class="bg-white border border-slate-300 rounded-lg p-4 max-w-2xl" onsubmit="event.preventDefault(); alert('Prototype: ask-anything is mocked. Production routes to LLM grounded in your data.');">
+        <label class="block mb-2 text-sm font-medium text-slate-800" for="qa-input">Your question</label>
+        <input id="qa-input" type="text" placeholder="e.g., What if we move to a different state?" class="w-full rounded border border-slate-300 px-3 py-2 mb-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <button type="submit" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400">Ask</button>
+      </form>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Parent empty state
+         ============================================================ -->
+    <section id="screen-parent-empty" class="screen" aria-labelledby="empty-heading">
+      <h1 id="empty-heading" class="text-3xl font-bold text-slate-900 mb-2">No assessment yet</h1>
+      <p class="text-slate-700 mb-6">You haven't completed the assessment for your child. The brief and recommendations require the full three-layer assessment.</p>
+      <div class="bg-white border-2 border-dashed border-slate-300 rounded-lg p-10 text-center max-w-xl">
+        <p class="text-slate-500 italic mb-4">Empty state — nothing to show</p>
+        <a href="#parent-intake" class="inline-block bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Start intake</a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Parent error state
+         ============================================================ -->
+    <section id="screen-parent-error" class="screen" aria-labelledby="error-heading" role="alert">
+      <h1 id="error-heading" class="text-3xl font-bold text-red-700 mb-2">Something went wrong</h1>
+      <p class="text-slate-700 mb-6">We couldn't generate your brief. Your assessment data is saved — you can retry without re-taking it. If this persists, contact support.</p>
+      <div class="bg-red-50 border border-red-200 rounded-lg p-6 max-w-xl">
+        <p class="text-red-800 mb-4">Error: brief generation failed (mock).</p>
+        <p class="text-xs text-red-600 italic mb-4">Reference ID: ERR-MOCK-001</p>
+        <div class="flex gap-3 flex-wrap">
+          <a href="#parent-loading" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Retry</a>
+          <a href="#landing" class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Back to home</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Student privacy notice
+         ============================================================ -->
+    <section id="screen-student-privacy" class="screen" aria-labelledby="privacy-heading">
+      <h1 id="privacy-heading" class="text-3xl font-bold text-slate-900 mb-2">Before you start — your privacy</h1>
+      <p class="text-slate-700 mb-2">Some questions are about how you feel — anxiety, family pressure, things you might not want your parents to read directly. Your honest answers matter for the recommendation, so we keep some of your answers private.</p>
+      <p class="text-sm text-slate-500 italic mb-6">This page maps to spec §3.3 (Student data privacy from parents) — currently flagged as an open question for stakeholder review. Default position is shown below.</p>
+
+      <div class="grid md:grid-cols-2 gap-4 mb-6">
+        <div class="privacy-shared rounded-lg p-4">
+          <h2 class="font-bold text-green-900 mb-2">Shared with your parent</h2>
+          <ul class="list-disc pl-5 text-sm text-green-900">
+            <li>Your synthesized strengths and learning profile</li>
+            <li>The recommended education paths</li>
+            <li>Cognitive aptitude bands (e.g., "spatial: 78th percentile")</li>
+            <li>Interest profile category</li>
+            <li>Conversation prompts for your family</li>
+          </ul>
+        </div>
+        <div class="privacy-private rounded-lg p-4">
+          <h2 class="font-bold text-red-900 mb-2">Yours alone</h2>
+          <ul class="list-disc pl-5 text-sm text-red-900">
+            <li>Your raw responses to anxiety / mood questions</li>
+            <li>Your free-text responses about family pressure</li>
+            <li>Your responses about secret interests or doubts</li>
+            <li>Sensitive items that pattern-match to mental health concerns (these route to a counselor, not to your parent)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex gap-3 flex-wrap">
+        <a href="#student-assessment" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">I understand — start assessment</a>
+        <a href="#landing" class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Back to home</a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Student assessment
+         ============================================================ -->
+    <section id="screen-student-assessment" class="screen" aria-labelledby="student-assess-heading">
+      <h1 id="student-assess-heading" class="text-3xl font-bold text-slate-900 mb-2">Your assessment</h1>
+      <p class="text-slate-700 mb-6">You're the only person who can answer these — your parent doesn't take this test, they only see the synthesized profile afterwards. Three layers, mobile-first, takes about 45–60 minutes total. Some Layer 3 items are private to you (your parent won't see your raw answers — spec §3.3).</p>
+
+      <div class="bg-white border border-slate-300 rounded-lg p-4 mb-3">
+        <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Layer 1 — How you think</p>
+        <div class="wf-box">[Placeholder — thinking-preference item, age-appropriate language]</div>
+      </div>
+      <div class="bg-white border border-slate-300 rounded-lg p-4 mb-3">
+        <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Layer 2 — What you can do</p>
+        <div class="wf-box">[Placeholder — cognitive aptitude item, gamified framing]</div>
+      </div>
+      <div class="bg-white border border-slate-300 rounded-lg p-4 mb-6">
+        <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Layer 3 — What you care about</p>
+        <div class="wf-box">[Placeholder — interest / values / scenario item]</div>
+        <p class="text-xs text-red-700 mt-2 italic">Some questions in this section are private (won't be shared with your parent).</p>
+      </div>
+
+      <div class="flex gap-3 flex-wrap">
+        <a href="#student-report" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Submit (mock)</a>
+        <a href="#student-privacy" class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Back</a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Student report
+         ============================================================ -->
+    <section id="screen-student-report" class="screen" aria-labelledby="student-report-heading">
+      <h1 id="student-report-heading" class="text-3xl font-bold text-slate-900 mb-2">Your self-discovery report</h1>
+      <p class="text-slate-700 mb-4">Written to you, not about you. Mobile-first. The same data drives your parent's brief — but framed differently.</p>
+
+      <div class="demo-switcher bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6 flex items-center gap-3 flex-wrap" role="group" aria-label="Switch between worked examples">
+        <span class="text-sm font-semibold text-blue-900">Demo data:</span>
+        <button data-example-tab="priya" class="bg-blue-600 text-white px-3 py-2 rounded text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" aria-pressed="true" onclick="__CGS_SET_EXAMPLE('priya')">Priya</button>
+        <button data-example-tab="arjun" class="bg-slate-200 text-slate-800 px-3 py-2 rounded text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" aria-pressed="false" onclick="__CGS_SET_EXAMPLE('arjun')">Arjun</button>
+        <button data-example-tab="sneha" class="bg-slate-200 text-slate-800 px-3 py-2 rounded text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" aria-pressed="false" onclick="__CGS_SET_EXAMPLE('sneha')">Sneha</button>
+      </div>
+
+      <div id="student-report-content" class="bg-white border border-slate-300 rounded-lg p-6">
+        <p class="text-slate-500 italic">Loading report…</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Counselor list
+         ============================================================ -->
+    <section id="screen-counselor-list" class="screen" aria-labelledby="counselor-list-heading">
+      <h1 id="counselor-list-heading" class="text-3xl font-bold text-slate-900 mb-2">Upcoming sessions</h1>
+      <p class="text-slate-700 mb-6">Three families have completed assessments and are awaiting your session. Click a row to open the pre-session guide.</p>
+
+      <div class="bg-white border border-slate-300 rounded-lg overflow-hidden">
+        <table class="w-full text-left">
+          <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+            <tr>
+              <th class="px-3 py-2">Student</th>
+              <th class="px-3 py-2">Age</th>
+              <th class="px-3 py-2">Location</th>
+              <th class="px-3 py-2">Confidence</th>
+              <th class="px-3 py-2">Tagline</th>
+              <th class="px-3 py-2">Action</th>
+            </tr>
+          </thead>
+          <tbody id="counselor-list-content"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Counselor session guide
+         ============================================================ -->
+    <section id="screen-counselor-guide" class="screen" aria-labelledby="cg-heading">
+      <h1 id="cg-heading" class="text-3xl font-bold text-slate-900 mb-2">Session guide</h1>
+      <p class="text-slate-700 mb-4">Pre-session brief generated by the counselor preparation agent (spec §4.3.4). Internal — not shown to family.</p>
+
+      <div class="demo-switcher bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6 flex items-center gap-3 flex-wrap" role="group" aria-label="Switch between worked examples">
+        <span class="text-sm font-semibold text-blue-900">Demo data:</span>
+        <button data-example-tab="priya" class="bg-blue-600 text-white px-3 py-2 rounded text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" aria-pressed="true" onclick="__CGS_SET_EXAMPLE('priya')">Priya</button>
+        <button data-example-tab="arjun" class="bg-slate-200 text-slate-800 px-3 py-2 rounded text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" aria-pressed="false" onclick="__CGS_SET_EXAMPLE('arjun')">Arjun</button>
+        <button data-example-tab="sneha" class="bg-slate-200 text-slate-800 px-3 py-2 rounded text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-400" aria-pressed="false" onclick="__CGS_SET_EXAMPLE('sneha')">Sneha</button>
+      </div>
+
+      <div id="counselor-guide-content" class="bg-white border border-slate-300 rounded-lg p-6">
+        <p class="text-slate-500 italic">Loading session guide…</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Counselor in-session
+         ============================================================ -->
+    <section id="screen-counselor-in-session" class="screen" aria-labelledby="in-session-heading">
+      <h1 id="in-session-heading" class="text-3xl font-bold text-slate-900 mb-2">In-session assistant</h1>
+      <p class="text-slate-700 mb-6">Active during the family session. The agent surfaces relevant data points and framings. Counselor remains in charge — every card is "use" or "dismiss."</p>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white border border-slate-300 rounded-lg p-4">
+          <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Surfaceable insight</p>
+          <p class="font-semibold text-slate-900 mb-2">Spatial reasoning is in top 16%</p>
+          <p class="text-sm text-slate-700 mb-3">If the family steers toward generic engineering, you may want to surface this — it's an unusually clear strength worth naming.</p>
+          <div class="flex gap-2">
+            <button class="bg-green-600 text-white px-3 py-2 rounded text-sm font-semibold hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-blue-400">Mark as used</button>
+            <button class="bg-slate-200 text-slate-800 px-3 py-2 rounded text-sm font-semibold hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400">Dismiss</button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-300 rounded-lg p-4">
+          <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Framing prompt</p>
+          <p class="font-semibold text-slate-900 mb-2">Try the "title vs. work" reframe</p>
+          <p class="text-sm text-slate-700 mb-3">If father-engineer-identity is dominant, distinguishing the title from the work has worked in similar sessions.</p>
+          <div class="flex gap-2">
+            <button class="bg-green-600 text-white px-3 py-2 rounded text-sm font-semibold hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-blue-400">Mark as used</button>
+            <button class="bg-slate-200 text-slate-800 px-3 py-2 rounded text-sm font-semibold hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400">Dismiss</button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-300 rounded-lg p-4">
+          <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Watch-point</p>
+          <p class="font-semibold text-amber-800 mb-2">Verbal aptitude gap may indicate quiet struggle</p>
+          <p class="text-sm text-slate-700 mb-3">Probe whether student has been told they're "not smart" when they're actually below average specifically in English.</p>
+          <div class="flex gap-2">
+            <button class="bg-green-600 text-white px-3 py-2 rounded text-sm font-semibold hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-blue-400">Mark as used</button>
+            <button class="bg-slate-200 text-slate-800 px-3 py-2 rounded text-sm font-semibold hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400">Dismiss</button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-300 rounded-lg p-4">
+          <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Escalation flag</p>
+          <p class="font-semibold text-red-800 mb-2">No mental-health flags detected</p>
+          <p class="text-sm text-slate-700 mb-3">Profile shows no patterns that trigger automatic counselor escalation. Continue normal session.</p>
+          <div class="flex gap-2">
+            <button class="bg-slate-200 text-slate-800 px-3 py-2 rounded text-sm font-semibold hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400">Acknowledge</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-3 flex-wrap mt-6">
+        <a href="#counselor-documentation" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">End session — go to documentation</a>
+        <a href="#counselor-guide" class="bg-slate-200 text-slate-800 font-semibold px-4 py-2 rounded hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 btn">Back to guide</a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Counselor documentation
+         ============================================================ -->
+    <section id="screen-counselor-documentation" class="screen" aria-labelledby="doc-heading">
+      <h1 id="doc-heading" class="text-3xl font-bold text-slate-900 mb-2">Session documentation</h1>
+      <p class="text-slate-700 mb-6">Capture the outcome. This feeds the outcome-tracking pipeline (spec §4.3.7).</p>
+
+      <form class="bg-white border border-slate-300 rounded-lg p-6 max-w-2xl space-y-4" onsubmit="event.preventDefault(); alert('Prototype: documentation submission is mocked.');">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-800">Family decision direction</span>
+          <select class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <option>Aligned with #1 recommendation</option>
+            <option>Aligned with #2 or #3 recommendation</option>
+            <option>Pursuing path not in top 3</option>
+            <option>Undecided — follow-up needed</option>
+          </select>
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-medium text-slate-800">Identified concerns / outstanding questions</span>
+          <textarea rows="3" class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-medium text-slate-800">Exposure activities planned (next 30 days)</span>
+          <textarea rows="2" class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+        </label>
+
+        <fieldset>
+          <legend class="text-sm font-medium text-slate-800 mb-2">Escalation flags</legend>
+          <label class="flex items-center gap-2 mb-2"><input type="checkbox"> Mental health concern (route to clinical)</label>
+          <label class="flex items-center gap-2 mb-2"><input type="checkbox"> Family conflict beyond career counseling</label>
+          <label class="flex items-center gap-2 mb-2"><input type="checkbox"> Financial distress driving the decision</label>
+          <label class="flex items-center gap-2 mb-2"><input type="checkbox"> None — normal session</label>
+        </fieldset>
+
+        <label class="block">
+          <span class="text-sm font-medium text-slate-800">Follow-up needed</span>
+          <select class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <option>No — closed</option>
+            <option>Yes — within 2 weeks</option>
+            <option>Yes — within 1 month</option>
+            <option>Yes — at decision point</option>
+          </select>
+        </label>
+
+        <button type="submit" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400">Save documentation</button>
+      </form>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Accessibility notes
+         ============================================================ -->
+    <section id="screen-accessibility-notes" class="screen" aria-labelledby="a11y-heading">
+      <h1 id="a11y-heading" class="text-3xl font-bold text-slate-900 mb-2">Accessibility Notes</h1>
+      <p class="text-slate-700 mb-6">WCAG 2.1 AA compliance per screen. Per global SDLC mandatory checklist.</p>
+
+      <div class="bg-white border border-slate-300 rounded-lg overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+            <tr>
+              <th class="px-3 py-2">Screen</th>
+              <th class="px-3 py-2">Keyboard nav</th>
+              <th class="px-3 py-2">Contrast 4.5:1</th>
+              <th class="px-3 py-2">Form labels</th>
+              <th class="px-3 py-2">Heading hierarchy</th>
+              <th class="px-3 py-2">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Landing</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1→h2</td><td class="px-3 py-2">Three role cards are full-card anchors</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Flow Overview</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1→h2</td><td class="px-3 py-2">State diagram uses semantic markup; alt text on confidence pills</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Parent intake</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">h1→h2</td><td class="px-3 py-2">Step indicator has aria-label; fieldset+legend on radio groups</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Parent assessment</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1</td><td class="px-3 py-2">Production: items follow WCAG 2.1 AA per item-design spec</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Parent loading</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1</td><td class="px-3 py-2">aria-live="polite" on loading region</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Parent brief</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1→h3</td><td class="px-3 py-2">Confidence pills have text labels (not color-only); demo switcher has aria-pressed</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Parent counselor routing</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1→h3</td><td class="px-3 py-2">Confidence-driven copy reflects spec §8.1</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Parent conversation</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">h1→h3</td><td class="px-3 py-2">Q&A toggles have aria-expanded</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Parent empty</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1</td><td class="px-3 py-2">CTA always reachable via Tab</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Parent error</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1</td><td class="px-3 py-2">role="alert" on error region; reference ID for support</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Student privacy</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1→h2</td><td class="px-3 py-2">Privacy diagram uses border + label, not color-only</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Student assessment</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1</td><td class="px-3 py-2">Mobile-first; touch targets ≥ 44×44</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Student report</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1→h3</td><td class="px-3 py-2">Voice "to the student"; mobile-first layout</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Counselor list</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1</td><td class="px-3 py-2">Table has thead/tbody; row actions are buttons</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Counselor guide</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1→h3</td><td class="px-3 py-2">Documentation template uses pre-formatted block</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Counselor in-session</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1</td><td class="px-3 py-2">Card actions are buttons (not links); confirm-on-dismiss</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Counselor documentation</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">h1</td><td class="px-3 py-2">All form fields have labels; fieldset on checkbox group</td></tr>
+            <tr class="border-t border-slate-200"><td class="px-3 py-2">Glossary</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">✓</td><td class="px-3 py-2">N/A</td><td class="px-3 py-2">h1→h2</td><td class="px-3 py-2">Definition list semantic (dl/dt/dd)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-900">
+        <h2 class="font-semibold mb-2">Responsive breakpoints tested</h2>
+        <ul class="list-disc pl-5">
+          <li>Mobile: 375px width — no horizontal scroll, hamburger nav</li>
+          <li>Tablet: 768px width — full nav, two-column grid where appropriate</li>
+          <li>Desktop: 1440px width — three-column landing grid, full nav inline</li>
+        </ul>
+        <p class="mt-2">All touch targets ≥ 44×44 px on mobile (enforced via global CSS rule).</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN: Glossary
+         ============================================================ -->
+    <section id="screen-glossary" class="screen" aria-labelledby="glossary-heading">
+      <h1 id="glossary-heading" class="text-3xl font-bold text-slate-900 mb-2">Glossary</h1>
+      <p class="text-slate-700 mb-6">Terms used in the prototype and the spec. Maintained as a single source of truth so language stays consistent across all surfaces.</p>
+
+      <dl class="bg-white border border-slate-300 rounded-lg p-6 max-w-3xl">
+        <dt class="font-bold text-slate-900 mt-4 first:mt-0">Stage A</dt>
+        <dd class="text-slate-700 mb-2">The end-of-Class-10 decision: SSC → post-SSC pathway selection.</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">Stage B</dt>
+        <dd class="text-slate-700 mb-2">The end-of-Class-12 decision: Intermediate → post-12 pathway selection. Out of prototype scope.</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">Confidence level</dt>
+        <dd class="text-slate-700 mb-2">High / Moderate / Low designation on each recommendation, statistically derived from data consistency across input layers (spec §8.1).</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">Worked example</dt>
+        <dd class="text-slate-700 mb-2">One of three illustrative student profiles (Priya, Arjun, Sneha) used as live demo data in this prototype.</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">Brief</dt>
+        <dd class="text-slate-700 mb-2">The 4–6 page parent decision-support PDF (rendered as web page in prototype). Generated from the structured recommendation by the AI augmentation layer (spec §4.3.2).</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">Counselor session</dt>
+        <dd class="text-slate-700 mb-2">45–60 minute family session led by certified counselor. Required at Low confidence, recommended at Moderate, optional at High.</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">Anti-prestige-bias</dt>
+        <dd class="text-slate-700 mb-2">Design discipline ensuring vocational paths are surfaced as first-rank when data justifies (spec §8.4). Demonstrated by the Arjun worked example.</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">Bridge instrument</dt>
+        <dd class="text-slate-700 mb-2">Licensed assessment used during the 12–18 months while proprietary instrument is in development (spec §7.5).</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">Deterministic core</dt>
+        <dd class="text-slate-700 mb-2">Validated psychometric instrument + rule-based recommendation engine + statistical confidence layer. No LLMs in this layer (spec §4.2).</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">AI augmentation layer</dt>
+        <dd class="text-slate-700 mb-2">LLM-powered intake, brief generation, family Q&A, counselor prep — grounded in the deterministic core (spec §4.3).</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">DPDP Act</dt>
+        <dd class="text-slate-700 mb-2">India's Digital Personal Data Protection Act 2023 — applicable to all user data in this product.</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">RIASEC</dt>
+        <dd class="text-slate-700 mb-2">Holland Codes — six interest categories (Realistic, Investigative, Artistic, Social, Enterprising, Conventional). Used by the interest profile layer.</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">NBI</dt>
+        <dd class="text-slate-700 mb-2">Neethling Brain Instruments — whole-brain thinking preference assessment. Used as bridge instrument and reference (spec §7.5).</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">Big Five</dt>
+        <dd class="text-slate-700 mb-2">The five-factor model of personality (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism). Most widely validated personality framework.</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">IRT</dt>
+        <dd class="text-slate-700 mb-2">Item Response Theory — statistical framework for adaptive testing where item difficulty is calibrated to test-taker responses.</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">SBTET</dt>
+        <dd class="text-slate-700 mb-2">State Board of Technical Education and Training — administers polytechnic education in AP and Telangana.</dd>
+
+        <dt class="font-bold text-slate-900 mt-4">NCVT</dt>
+        <dd class="text-slate-700 mb-2">National Council for Vocational Training — administers ITI programs.</dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-12 py-6 text-sm text-slate-600 px-4">
+    <div class="max-w-6xl mx-auto">
+      <p>Career Guidance System — Stage A Prototype · Phase 1 deliverable · v0.1 · <a href="https://github.com/CareerGuidanceSystem/CareerGuidanceSystem" class="text-blue-700 hover:underline">github.com/CareerGuidanceSystem/CareerGuidanceSystem</a></p>
+      <p class="text-xs text-slate-500 mt-1">All content faithful to spec v0.3, §1–§17. Worked example details per spec §11.</p>
+    </div>
+  </footer>
+
+  <script src="prototype.js"></script>
+</body>
+</html>

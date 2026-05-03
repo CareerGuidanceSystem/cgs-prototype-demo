@@ -1,0 +1,101 @@
+/* Career Guidance System — Stage A Prototype — Low-fi styles
+   Tailwind handles most of the layout. This file holds:
+   - Screen visibility / routing
+   - Wireframe-style placeholders
+   - State machine diagram primitives
+   - Print-friendly brief styles
+*/
+
+/* ---------------- Screen routing ---------------- */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ---------------- Wireframe primitives ---------------- */
+.wf-box {
+  border: 2px dashed #94a3b8;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 1rem;
+  color: #475569;
+  font-style: italic;
+}
+.wf-placeholder-line {
+  height: 0.75rem;
+  background: #e2e8f0;
+  border-radius: 4px;
+  margin: 0.5rem 0;
+}
+.wf-placeholder-line.short { width: 40%; }
+.wf-placeholder-line.medium { width: 70%; }
+.wf-placeholder-line.long { width: 100%; }
+
+/* ---------------- Confidence pills ---------------- */
+.confidence-high { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+.confidence-moderate { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+.confidence-low { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+
+/* ---------------- State machine diagram ---------------- */
+.flow-node {
+  display: inline-block;
+  border: 2px solid #475569;
+  background: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  margin: 0.25rem;
+  font-size: 0.875rem;
+  min-width: 8rem;
+  text-align: center;
+}
+.flow-node.start { background: #dbeafe; border-color: #1d4ed8; }
+.flow-node.terminal { background: #fef3c7; border-color: #b45309; }
+.flow-arrow {
+  display: inline-block;
+  margin: 0 0.5rem;
+  color: #64748b;
+}
+
+/* ---------------- Step indicator ---------------- */
+.step-indicator { display: flex; gap: 0.25rem; }
+.step-indicator > .step {
+  flex: 1;
+  height: 4px;
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+.step-indicator > .step.active { background: #1d4ed8; }
+.step-indicator > .step.complete { background: #10b981; }
+
+/* ---------------- Privacy boundary diagram ---------------- */
+.privacy-shared { background: #dcfce7; border: 2px solid #16a34a; }
+.privacy-private { background: #fef2f2; border: 2px solid #dc2626; }
+
+/* ---------------- Print-friendly brief ---------------- */
+@media print {
+  nav, .no-print, .demo-switcher { display: none !important; }
+  .screen { display: block !important; }
+  body { background: white; color: black; }
+}
+
+/* ---------------- Touch targets (≥ 44x44px) ---------------- */
+button, a.btn, input[type="checkbox"], input[type="radio"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ---------------- Skip link (keyboard a11y) ---------------- */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #1d4ed8;
+  color: white;
+  padding: 8px;
+  z-index: 100;
+}
+.skip-link:focus { top: 0; }
+
+/* ---------------- Mobile nav ---------------- */
+@media (max-width: 767px) {
+  .nav-links { flex-direction: column; align-items: flex-start; }
+  .nav-links.collapsed { display: none; }
+}
